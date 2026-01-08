@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Full Stack Jenkins Demo</title>
+</head>
+<body>
+  <h1>Frontend App</h1>
+  <button onclick="callBackend()">Call Backend</button>
+
+  <pre id="output"></pre>
+
+  <script>
+    function callBackend() {
+      fetch('http://localhost:3000')
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById('output').innerText =
+            JSON.stringify(data, null, 2);
+        })
+        .catch(err => {
+          document.getElementById('output').innerText = err;
+        });
+    }
+  </script>
+</body>
+</html>
+
